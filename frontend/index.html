@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create, manage and view surveys using AWS serverless technology.">
+    <title>CloudSurvey | Serverless Survey Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container nav">
+            <a href="#" class="logo">Cloud<span>Survey</span></a>
+            <span class="cloud-label">Powered by AWS Serverless</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <span class="eyebrow">AWS SERVERLESS APPLICATION</span>
+            <h1>Create. Share. Manage.</h1>
+            <p>Create surveys and manage responses through a serverless application powered by AWS Lambda, API Gateway and DynamoDB.</p>
+        </section>
+
+        <section class="dashboard">
+            <div class="section-heading">
+                <div>
+                    <h2>Create a survey</h2>
+                    <p>Build a new survey in a few simple steps.</p>
+                </div>
+            </div>
+
+            <form id="surveyForm" class="survey-form">
+                <div class="form-group">
+                    <label for="title">Survey title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="e.g. Cloud Technology Feedback"
+                        maxlength="150"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        rows="3"
+                        placeholder="Describe the purpose of your survey..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="questions">Survey questions</label>
+                    <textarea
+                        id="questions"
+                        rows="5"
+                        placeholder="Enter one question per line&#10;What is AWS Lambda?&#10;What is Terraform?"
+                        required
+                    ></textarea>
+                    <small>Enter each question on a separate line.</small>
+                </div>
+
+                <button type="submit" id="createButton" class="btn btn-primary">
+                    Create Survey
+                </button>
+            </form>
+        </section>
+
+        <section class="surveys-section">
+            <div class="section-heading survey-heading">
+                <div>
+                    <h2>Your surveys</h2>
+                    <p>Surveys stored in your AWS DynamoDB database.</p>
+                </div>
+                <button id="refreshButton" class="btn btn-secondary" type="button">
+                    Refresh
+                </button>
+            </div>
+
+            <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+            <div id="surveyList" class="survey-list">
+                <div class="loading">Loading surveys...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>CloudSurvey · Built with AWS Lambda, API Gateway, DynamoDB and Terraform.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
