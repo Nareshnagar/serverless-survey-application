@@ -1,0 +1,37 @@
+name: Deploy Serverless Survey Frontend
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "frontend/**"
+      - ".github/workflows/deploy.yml"
+
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy-frontend:
+    name: Deploy Frontend to AWS S3
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials using OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::365916940421:role/GitHubActions-ServerlessSurvey-S3Deploy
+          aws-region: ap-south-1
+
+      - name: Deploy frontend to S3
+        run: |
+          aws s3 sync ./frontend s3://serverless-survey-dev-365916940421/ --delete
+
+      - name: Deployment completed
+        run: echo "Frontend deployed successfully to Amazon S3!"
