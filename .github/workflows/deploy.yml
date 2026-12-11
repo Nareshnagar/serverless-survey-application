@@ -1,4 +1,4 @@
-name: Deploy Serverless Survey Frontend
+﻿name: Serverless Survey CI/CD
 
 on:
   push:
@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - "frontend/**"
+      - "backend/**"
+      - "tests/**"
+      - "requirements.txt"
       - ".github/workflows/deploy.yml"
 
   workflow_dispatch:
@@ -15,23 +18,41 @@ permissions:
   contents: read
 
 jobs:
-  deploy-frontend:
-    name: Deploy Frontend to AWS S3
+  test:
+    name: Run Python Unit Tests
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Configure AWS credentials using OIDC
+      - name: Set Up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Unit Tests
+        run: |
+          python -m unittest discover -s tests -p "test_*.py" -v
+
+  deploy:
+    name: Deploy Frontend to AWS S3
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials using OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::365916940421:role/GitHubActions-ServerlessSurvey-S3Deploy
           aws-region: ap-south-1
 
-      - name: Deploy frontend to S3
+      - name: Deploy Frontend to S3
         run: |
           aws s3 sync ./frontend s3://serverless-survey-dev-365916940421/ --delete
 
-      - name: Deployment completed
-        run: echo "Frontend deployed successfully to Amazon S3!"
+      - name: Deployment Successful
+        run: echo "Frontend deployment completed successfully!"
